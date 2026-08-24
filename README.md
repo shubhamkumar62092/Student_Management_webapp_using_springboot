@@ -13,7 +13,7 @@ Full-stack Student Management app — Add, View, Update, Delete students.
 ## 2. Create the Database
 
 ```sql
-CREATE DATABASE student_db;
+CREATE DATABASE student_d;
 ```
 (You can skip this — `createDatabaseIfNotExist=true` in the config will create it automatically on first run, as long as your MySQL user has permission.)
 
@@ -89,16 +89,3 @@ student-crud-springboot/
         └── static/                         # frontend (index.html, style.css, script.js)
 ```
 
-## Deploying Frontend & Backend Separately
-
-If later you want the frontend on Vercel/Netlify and this backend elsewhere (Railway, Render, EC2, etc.):
-
-1. Move `static/*` files out to their own frontend project/host.
-2. In `script.js`, change `API_URL` from `/api/students` to your backend's full URL, e.g. `https://your-backend.onrender.com/api/students`.
-3. In `CorsConfig.java`, replace the `allowedOrigins(...)` list with your actual frontend domain (e.g. `https://your-app.vercel.app`).
-
-## Note
-
-This was built and code-reviewed in a sandbox without Maven Central / MySQL access, so the full `mvn spring-boot:run` cycle wasn't executed end-to-end here — the code follows standard Spring Boot 4 + Spring Data JPA conventions (Jakarta EE 11 namespace, which the entity/controller already use) and should run as-is once you have Maven and MySQL available. If you hit any errors when running it locally, paste them here and I'll help debug.
-
-Spring Boot 4 keeps Java 17 as its minimum, so Java 21 works fine — you're just on a newer JDK than the floor requires.
